@@ -147,6 +147,45 @@ body.has-cart .page{padding-bottom:calc(var(--tab-h) + var(--sb) + 110px)}
 .ti .tx span{font-size:12px;color:var(--muted)}
 .ti .tv{font-weight:800;font-size:15px}
 
+/* ---------- Plata ---------- */
+.hero.money{background:linear-gradient(140deg,#0e8a43 0%,#1fb455 55%,#5fd88a 100%);box-shadow:0 14px 34px rgba(31,180,85,.3)}
+.hero.money.over{background:linear-gradient(140deg,#c4261d 0%,#ff3b30 60%,#ff7a70 100%);box-shadow:0 14px 34px rgba(255,59,48,.3)}
+.hero.money.warn{background:linear-gradient(140deg,#c96a00 0%,#f08a00 60%,#ffb347 100%);box-shadow:0 14px 34px rgba(240,138,0,.3)}
+.hero .hbar{height:8px;background:rgba(255,255,255,.28);border-radius:5px;overflow:hidden;margin:-4px 0 14px;position:relative;z-index:1}
+.hero .hbar div{height:100%;background:#fff;border-radius:5px;transition:width .4s}
+.hero .hnote{position:relative;z-index:1;margin-top:12px;font-size:13px;font-weight:700;background:rgba(0,0,0,.16);border-radius:12px;padding:8px 10px;line-height:1.35}
+.hero .hcta{position:relative;z-index:1;margin-top:12px;background:#fff;color:var(--green);font-weight:800;font-size:15px;padding:10px 14px;border-radius:12px}
+.amount-in{display:flex;align-items:center;justify-content:center;gap:2px;margin:2px 0 4px}
+.amount-in span{font-size:30px;font-weight:800;color:var(--muted2)}
+.amount-in input{width:6.5ch;border:0;background:none;outline:none;font-size:42px;font-weight:800;letter-spacing:-1.2px;text-align:left;color:var(--text)}
+.amount-in input::placeholder{color:var(--muted2)}
+.catgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.catgrid button{background:var(--card2);border-radius:14px;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.15;text-align:center;border:2px solid transparent}
+.catgrid button i{font-style:normal;font-size:22px;line-height:1}
+.catgrid button.active{background:var(--accent-soft);color:var(--accent-ink);border-color:var(--accent)}
+.quick{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 2px}
+.quick::-webkit-scrollbar{display:none}
+.quick button{flex:0 0 auto;background:var(--card);box-shadow:var(--shadow);border-radius:999px;padding:9px 14px;font-weight:800;font-size:14px;white-space:nowrap}
+.quick button small{color:var(--muted);font-weight:600;margin-left:4px}
+.catbar{position:relative;padding:11px 14px;border-bottom:1px solid var(--line);overflow:hidden}
+.catbar:last-child{border-bottom:0}
+.catbar .fill{position:absolute;inset:0 auto 0 0;background:var(--orange-soft)}
+.catbar .cc{position:relative;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.catbar .cc b{font-size:15px}
+.catbar .cc span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.catbar .cc .rv{text-align:right;font-weight:800;font-size:16px;flex:0 0 auto}
+.dayhead{display:flex;justify-content:space-between;padding:10px 14px 6px;font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.3px;background:var(--card2)}
+.mv{display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.mv:last-child{border-bottom:0}
+.mv .e{width:36px;height:36px;border-radius:11px;background:var(--card2);display:grid;place-items:center;font-size:18px;flex:0 0 auto}
+.mv .lt{flex:1;min-width:0}
+.mv .lt b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mv .lt span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.mv .v{font-weight:800;font-size:16px;flex:0 0 auto}
+.mv .v.inc{color:var(--green)}
+.big-n{font-size:30px;font-weight:800;letter-spacing:-.8px;margin:2px 0}
+.explain{background:var(--card2);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--muted);line-height:1.45;margin-top:10px}
+
 /* ---------- Controles ---------- */
 .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
@@ -289,6 +328,7 @@ details.more .more-in{padding:0 14px 14px}
 .toasts{position:fixed;top:calc(var(--st) + 12px);left:0;right:0;z-index:200;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
 .toast{background:rgba(20,20,24,.92);color:#fff;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:11px 16px 11px 18px;border-radius:999px;font-size:14px;font-weight:700;box-shadow:0 10px 26px rgba(0,0,0,.25);animation:tin .25s ease;max-width:92%;text-align:center;display:flex;gap:12px;align-items:center;pointer-events:auto}
 .toast.warn{background:var(--orange)}
+.toast.warn button{color:#fff;text-decoration:underline}
 .toast button{color:#6fb0ff;font-weight:800}
 @keyframes tin{from{transform:translateY(-12px);opacity:0}}
 .login{position:fixed;inset:0;z-index:300;background:radial-gradient(120% 70% at 50% 0%,#cfe2ff 0%,var(--bg) 60%);display:flex;align-items:center;justify-content:center;padding:24px}
@@ -332,7 +372,7 @@ details.more .more-in{padding:0 14px 14px}
   .models{margin:0;padding-left:2px;padding-right:2px;flex-wrap:wrap}
   .tile{cursor:pointer}
   .tile:hover{box-shadow:0 0 0 2px var(--c),var(--shadow)}
-  #page-resumen,#page-pedidos,#page-mas,#page-ventas{max-width:860px}
+  #page-resumen,#page-pedidos,#page-mas,#page-ventas,#page-plata{max-width:860px}
   .toasts{left:232px}
 }
 @media (min-width:1400px){.tiles{grid-template-columns:repeat(5,1fr)}}
@@ -410,8 +450,10 @@ details.more .more-in{padding:0 14px 14px}
   <div class="card">
     <div class="kv"><span>Vendido</span><b class="num" id="m-sold">$0</b></div>
     <div class="kv"><span>Ganancia bruta</span><b class="num" id="m-gross">$0</b></div>
-    <div class="kv"><span>Gastos (publicidad, nafta…)</span><b class="num" id="m-exp">$0</b></div>
-    <div class="kv total"><span>Te quedó limpio</span><b class="num" id="m-net">$0</b></div>
+    <div class="kv"><span>Gastos del negocio</span><b class="num" id="m-exp">$0</b></div>
+    <div class="kv hidden" id="m-ing-row"><span>Otros ingresos</span><b class="num" id="m-ing" style="color:var(--green)">$0</b></div>
+    <div class="kv"><span>Gastos de la casa <button class="link" data-go="plata" style="margin:0 0 0 4px">ver ›</button></span><b class="num" id="m-home">$0</b></div>
+    <div class="kv total"><span>Te quedó de verdad</span><b class="num" id="m-net">$0</b></div>
   </div>
   <div class="section-title">Lo que más sale · 30 días</div>
   <div class="card tight top-list" id="top-flavors"></div>
@@ -446,6 +488,74 @@ details.more .more-in{padding:0 14px 14px}
   <div class="card tight" id="v-list"></div>
 </section>
 
+<!-- ======================= PLATA ======================= -->
+<section class="page" id="page-plata">
+  <div class="top">
+    <div><small id="pl-sub">Gastos del día a día y plata para reponer</small><h1 class="big-title">Plata</h1></div>
+    <div class="top-actions"><button class="pill-btn" data-open="presu" id="pl-presu-btn">Límite</button></div>
+  </div>
+
+  <div class="hero money" id="pl-hero">
+    <button class="eye-btn" data-action="eye" aria-label="Mostrar u ocultar montos"></button>
+    <div class="hero-label" id="pl-h-label">Te queda para gastar esta semana</div>
+    <div class="hero-value num" id="pl-h-value">$0</div>
+    <div class="hbar" id="pl-h-bar"><div style="width:0%"></div></div>
+    <div class="hero-row" id="pl-h-row"></div>
+    <div id="pl-h-extra"></div>
+  </div>
+
+  <!-- anotar -->
+  <div class="section-title">Anotar</div>
+  <div class="card">
+    <div class="seg" id="pl-kind" style="margin-top:0">
+      <button data-k="casa" class="active">🏠 Casa</button>
+      <button data-k="negocio">💨 Negocio</button>
+      <button data-k="ingreso">💰 Entró plata</button>
+    </div>
+    <div class="amount-in"><span>$</span><input type="number" inputmode="numeric" id="pl-amount" class="num" placeholder="0" min="0"></div>
+    <div class="catgrid" id="pl-cats"></div>
+    <input type="text" id="pl-note" class="in" placeholder="Detalle (opcional): ej. 2 atados" autocomplete="off" style="margin-top:12px">
+    <div class="f-row" style="margin-top:10px">
+      <div><div class="toggle" id="pl-pay"><button data-p="efectivo" class="active">💵 Efectivo</button><button data-p="transferencia">🏦 Transf.</button></div></div>
+      <div style="flex:0 0 auto"><div class="toggle" id="pl-day"><button data-d="0" class="active">Hoy</button><button data-d="1">Ayer</button></div></div>
+    </div>
+    <button class="btn" id="pl-add">Anotar</button>
+  </div>
+  <div id="pl-quick-box" class="hidden">
+    <p class="hint" style="margin:2px 4px 8px">Lo de siempre · un toque y queda anotado:</p>
+    <div class="quick" id="pl-quick"></div>
+  </div>
+
+  <!-- en qué se fue -->
+  <div class="section-title"><span id="pl-cat-title">En qué se fue</span><b id="pl-cat-total" class="num" style="color:var(--text);font-size:15px"></b></div>
+  <div class="card tight" id="pl-catlist"></div>
+
+  <!-- la cuenta -->
+  <div class="section-title" id="pl-acc-title">La cuenta de la semana</div>
+  <div class="card" id="pl-account"></div>
+
+  <!-- para reponer -->
+  <div class="section-title">Plata para reponer</div>
+  <div class="card" id="pl-fund"></div>
+
+  <!-- contar -->
+  <div class="section-title">Contar la plata</div>
+  <div class="card">
+    <p class="hint" style="margin-bottom:4px">Fijate cuánto tenés de verdad y el panel te dice cuánto es para reponer y cuánto es tuyo.</p>
+    <div class="f-row">
+      <div><label class="f">💵 Efectivo</label><input type="number" inputmode="numeric" id="pl-cash" class="in num" placeholder="0"></div>
+      <div><label class="f">🏦 Lemon / banco</label><input type="number" inputmode="numeric" id="pl-bank" class="in num" placeholder="0"></div>
+    </div>
+    <button class="btn soft small" id="pl-count">Comparar</button>
+    <div id="pl-count-res"></div>
+  </div>
+
+  <!-- movimientos -->
+  <div class="section-title"><span>Movimientos</span><button id="pl-all">Ver anteriores</button></div>
+  <div class="card tight" id="pl-moves"></div>
+  <p class="hint" style="text-align:center;margin-top:8px">Tocá un movimiento para corregirlo o borrarlo.</p>
+</section>
+
 <!-- ======================= MÁS ======================= -->
 <section class="page" id="page-mas">
   <div class="top"><div><small>Herramientas</small><h1 class="big-title">Más</h1></div></div>
@@ -478,6 +588,7 @@ details.more .more-in{padding:0 14px 14px}
   <button data-tab="vender" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>Vender</button>
   <button data-tab="pedidos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h13v10H3z"/><path d="M16 10h3l2 3v4h-5"/><circle cx="7" cy="18" r="1.8"/><circle cx="18" cy="18" r="1.8"/></svg>Pedidos<span class="dot hidden" id="tab-res-dot">0</span></button>
   <button data-tab="resumen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg>Resumen<span class="dot hidden" id="tab-alert-dot">0</span></button>
+  <button data-tab="plata"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2"/><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M16 13.5h2"/></svg>Plata<span class="dot hidden" id="tab-plata-dot">!</span></button>
   <button data-tab="mas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Más</button>
 </nav>
 
@@ -643,7 +754,7 @@ details.more .more-in{padding:0 14px 14px}
 <div class="sheet tall hidden" id="sheet-gastos"><div class="sheet-box">
   <div class="grab"></div>
   <div class="sheet-head"><h3>Gastos</h3><button class="close" data-close>✕</button></div>
-  <p class="hint">El pasero y el flete de cada tanda ya están en el costo de los vapers. Acá anotá lo demás: publicidad, nafta del reparto, bolsitas, etc.</p>
+  <p class="hint">El pasero y el flete de cada tanda ya están en el costo de los vapers. Acá anotá lo demás del negocio: publicidad, nafta del reparto, bolsitas, etc. Los gastos de todos los días (puchos, comida…) van en <button class="link" data-go="plata" style="margin:0">Plata ›</button></p>
   <div class="card" style="margin-top:12px;background:var(--card)">
     <div class="chips" id="ex-cats" style="padding-top:0">
       <button class="chip active" data-cat="Publicidad">📣 Publicidad</button>
@@ -659,6 +770,52 @@ details.more .more-in{padding:0 14px 14px}
   </div>
   <div class="section-title"><span id="ex-month">Este mes</span><b id="ex-total" class="num" style="color:var(--text);font-size:15px">$0</b></div>
   <div class="card tight" id="ex-list"></div>
+</div></div>
+
+<!-- Corregir movimiento de plata -->
+<div class="sheet hidden" id="sheet-mov"><div class="sheet-box">
+  <div class="grab"></div>
+  <div class="sheet-head"><h3>Corregir</h3><button class="close" data-close>✕</button></div>
+  <input type="hidden" id="mv-id">
+  <div class="seg" id="mv-kind" style="margin-top:0">
+    <button data-k="casa">Casa</button>
+    <button data-k="negocio">Negocio</button>
+    <button data-k="ingreso">Entró plata</button>
+  </div>
+  <div class="amount-in"><span>$</span><input type="number" inputmode="numeric" id="mv-amount" class="num" min="0"></div>
+  <div class="catgrid" id="mv-cats"></div>
+  <label class="f">Detalle</label><input type="text" id="mv-note" class="in" autocomplete="off">
+  <div class="f-row">
+    <div><label class="f">Día</label><input type="date" id="mv-date" class="in"></div>
+    <div><label class="f">Cómo</label><div class="toggle" id="mv-pay"><button data-p="efectivo">💵</button><button data-p="transferencia">🏦</button></div></div>
+  </div>
+  <button class="btn" id="mv-save">Guardar</button>
+  <button class="btn danger small" id="mv-del">Borrar</button>
+</div></div>
+
+<!-- Límite de gastos -->
+<div class="sheet tall hidden" id="sheet-presu"><div class="sheet-box">
+  <div class="grab"></div>
+  <div class="sheet-head"><h3>Límite de gastos</h3><button class="close" data-close>✕</button></div>
+  <p class="hint">¿Cada cuánto querés controlar los gastos de la casa?</p>
+  <div class="seg" id="pr-period" style="margin-top:10px">
+    <button data-p="semana">Semana</button>
+    <button data-p="quincena">Quincena</button>
+    <button data-p="mes">Mes</button>
+  </div>
+  <div class="explain" id="pr-why"></div>
+  <label class="f" id="pr-lbl">¿Cuánto podés gastar en la casa por semana?</label>
+  <input type="number" inputmode="numeric" id="pr-amount" class="in accent num" placeholder="0">
+  <div id="pr-suggest"></div>
+  <details class="more">
+    <summary>Ajustes de la plata para reponer</summary>
+    <div class="more-in">
+      <label class="f" style="margin-top:0">Flete que pagás por tanda ($)</label>
+      <input type="number" inputmode="numeric" id="pr-freight" class="in num" placeholder="27000">
+      <p class="hint" style="margin-top:6px">Se suma al pedido mínimo (US$ <span id="pr-min"></span> + pasero) para calcular cuánto necesitás juntar.</p>
+    </div>
+  </details>
+  <button class="btn" id="pr-save">Guardar</button>
 </div></div>
 
 <!-- Textos -->
@@ -811,7 +968,7 @@ const K = {
   cart: 'vapeCart', config: 'vapeConfig', eye: 'vapeEye', collapsed: 'vapeCollapsed',
   customers: 'vapeCustomers', expenses: 'vapeExpenses', presales: 'vapePresales'
 };
-const DEFAULT_CONFIG = { usdt: 1635, pasero: 15, margin: 100, promoPair: 1600, lowStock: 2, targetStock: 10, minOrder: 300, leadDays: 7, reactDays: 20, presaleDiscount: 10, presaleDeposit: 50, lastBackup: 0 };
+const DEFAULT_CONFIG = { usdt: 1635, pasero: 15, margin: 100, promoPair: 1600, lowStock: 2, targetStock: 10, minOrder: 300, leadDays: 7, reactDays: 20, presaleDiscount: 10, presaleDeposit: 50, lastBackup: 0, budgetPeriod: 'semana', homeBudget: 0, freightEst: 27000, cashCount: null };
 const ZONES = ['San Clemente', 'Las Toninas', 'Santa Teresita', 'Mar del Tuyú', 'Costa del Este', 'Aguas Verdes', 'La Lucila', 'San Bernardo', 'Mar de Ajó', 'Nueva Atlantis'];
 
 if (window.SV_DEMO && !localStorage.getItem(PFX + K.stock)) seedDemo();
@@ -1745,23 +1902,24 @@ $('ex-cats').onclick = (e) => {
 $('ex-add').onclick = () => {
   const amount = int($('ex-amount').value);
   if (amount <= 0) return toast('Poné el monto', 'warn');
-  expenses.push({ id: uid(), timestamp: Date.now(), cat: exCat, note: $('ex-note').value.trim(), amount });
+  expenses.push({ id: uid(), timestamp: Date.now(), cat: exCat, note: $('ex-note').value.trim(), amount, kind: 'negocio', pay: '', who: sellerName() });
   saveExpenses(); $('ex-amount').value = ''; $('ex-note').value = '';
-  renderGastos(); renderInicio(); toast('🧾 Gasto anotado');
+  renderGastos(); renderInicio(); if (tab === 'plata') renderPlata(); toast('🧾 Gasto anotado');
 };
 function renderGastos() {
   const from = startOfMonth();
-  const month = expenses.filter((x) => x.timestamp >= from);
+  const neg = expenses.filter((x) => kindOf(x) === 'negocio');
+  const month = neg.filter((x) => x.timestamp >= from);
   $('ex-month').textContent = 'Este mes · ' + new Date().toLocaleDateString('es-AR', { month: 'long' });
   $('ex-total').textContent = priv(money(month.reduce((s, x) => s + x.amount, 0)));
-  const list = expenses.slice().sort((a, b) => b.timestamp - a.timestamp).slice(0, 60);
+  const list = neg.slice().sort((a, b) => b.timestamp - a.timestamp).slice(0, 60);
   $('ex-list').innerHTML = list.length ? list.map((x) => `<div class="li"><span class="lt"><b style="font-size:15px">${esc(x.cat)}${x.note ? ' · ' + esc(x.note) : ''}</b><span>${new Date(x.timestamp).toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', year: '2-digit' })}</span></span><span class="lv num">${priv(money(x.amount))}</span><button class="icon-btn" data-del="${esc(x.id)}" aria-label="Borrar">${ICON.trash}</button></div>`).join('')
     : '<div class="empty">Sin gastos anotados.</div>';
 }
 $('ex-list').onclick = (e) => {
   const b = e.target.closest('[data-del]'); if (!b) return;
   if (!confirm('¿Borrar este gasto?')) return;
-  expenses = expenses.filter((x) => x.id !== b.dataset.del); saveExpenses(); renderGastos(); renderInicio();
+  expenses = expenses.filter((x) => x.id !== b.dataset.del); saveExpenses(); renderGastos(); renderInicio(); if (tab === 'plata') renderPlata();
 };
 
 /* ---------- textos ---------- */
@@ -1874,7 +2032,7 @@ $('bk-import').onchange = (ev) => {
 function renderInicio() {
   const dl = new Date().toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' });
   $('today-label').textContent = dl.charAt(0).toUpperCase() + dl.slice(1);
-  document.querySelector('.eye-btn').innerHTML = eye ? ICON.eyeOn : ICON.eyeOff;
+  document.querySelectorAll('.eye-btn').forEach((b) => { b.innerHTML = eye ? ICON.eyeOn : ICON.eyeOff; });
   const T = summarize(sales.filter((s) => s.timestamp >= startOfDay()));
   $('h-today').textContent = priv(money(T.money));
   $('h-profit').textContent = priv(money(T.profit));
@@ -1917,12 +2075,17 @@ function renderInicio() {
 
   // mes
   const M = summarize(sales.filter((s) => s.timestamp >= startOfMonth()));
-  const exp = expenses.filter((x) => x.timestamp >= startOfMonth()).reduce((s, x) => s + x.amount, 0);
+  const mExp = expenses.filter((x) => x.timestamp >= startOfMonth());
+  const exp = sumKind(mExp, 'negocio'), home = sumKind(mExp, 'casa'), ing = sumKind(mExp, 'ingreso');
+  const net = M.profit + ing - exp - home;
   $('m-sold').textContent = priv(money(M.money));
   $('m-gross').textContent = priv(money(M.profit));
   $('m-exp').textContent = exp ? '-' + priv(money(exp)) : '$0';
-  $('m-net').textContent = priv(money(M.profit - exp));
-  $('m-net').style.color = M.profit - exp >= 0 ? 'var(--green)' : 'var(--red)';
+  $('m-home').textContent = home ? '-' + priv(money(home)) : '$0';
+  $('m-ing-row').classList.toggle('hidden', !ing);
+  $('m-ing').textContent = '+' + priv(money(ing));
+  $('m-net').textContent = (net < 0 ? '-' : '') + priv(money(Math.abs(net)));
+  $('m-net').style.color = net >= 0 ? 'var(--green)' : 'var(--red)';
 
   // top sabores
   const g = groupBy(sales.filter((s) => s.timestamp >= Date.now() - 30 * DAY), (s) => s.model + '\u0001' + s.flavor);
@@ -1959,6 +2122,296 @@ function renderInicio() {
   $('mas-cli').textContent = rc ? `${plural(rc, 'cliente')} para reactivar` : 'Quién te compra y a quién escribirle';
 }
 
+/* ---------- plata: gastos de todos los días, límite y plata para reponer ---------- */
+const CATS = {
+  casa: [['Puchos', '🚬'], ['Pan y comida', '🍞'], ['Súper', '🛒'], ['Nafta', '⛽'], ['Casa y servicios', '🏠'], ['Celu e internet', '📱'], ['Salidas', '🍻'], ['Otros', '🧩']],
+  negocio: [['Publicidad', '📣'], ['Nafta / reparto', '🛵'], ['Packaging', '🛍️'], ['Otros', '🧾']],
+  ingreso: [['Trabajo', '💼'], ['DiDi', '🚗'], ['Santa Automatiza', '🤖'], ['Otro ingreso', '➕']]
+};
+const KIND_LBL = { casa: 'Casa', negocio: 'Negocio', ingreso: 'Entró plata' };
+const PER_LBL = { semana: ['esta semana', 'por semana', 'la semana'], quincena: ['esta quincena', 'por quincena', 'la quincena'], mes: ['este mes', 'por mes', 'el mes'] };
+function kindOf(x) { return (x && x.kind) || 'negocio'; }
+function sumKind(list, k) { return list.reduce((s, x) => s + (kindOf(x) === k ? (x.amount || 0) : 0), 0); }
+function catEmoji(kind, cat) { const c = (CATS[kind] || []).find((c) => c[0] === cat); return c ? c[1] : (kind === 'ingreso' ? '➕' : '🧾'); }
+let plKind = 'casa', plCat = 'Puchos', plPay = 'efectivo', plDay = 0, plShowAll = false, plQuick = [];
+let mvKind = 'casa', mvCat = '', mvPay = 'efectivo', prPeriod = 'semana';
+
+function periodRange(type, ref) {
+  const d = new Date(ref == null ? Date.now() : ref);
+  const y = d.getFullYear(), m = d.getMonth(), day = d.getDate();
+  let from, to;
+  if (type === 'semana') { const wd = (d.getDay() + 6) % 7; from = new Date(y, m, day - wd); to = new Date(y, m, day - wd + 7); }
+  else if (type === 'quincena') { from = new Date(y, m, day <= 15 ? 1 : 16); to = day <= 15 ? new Date(y, m, 16) : new Date(y, m + 1, 1); }
+  else { from = new Date(y, m, 1); to = new Date(y, m + 1, 1); }
+  return { from: from.getTime(), to: to.getTime(), days: Math.round((to - from) / DAY) };
+}
+const shortDate = (ts) => new Date(ts).toLocaleDateString('es-AR', { day: 'numeric', month: 'numeric' });
+function periodState() {
+  const per = PER_LBL[config.budgetPeriod] ? config.budgetPeriod : 'semana';
+  const R = periodRange(per), t0 = startOfDay();
+  const left = Math.max(1, Math.round((R.to - t0) / DAY));
+  const gone = Math.max(1, R.days - left + 1);
+  const inP = expenses.filter((x) => x.timestamp >= R.from && x.timestamp < R.to);
+  const home = sumKind(inP, 'casa');
+  const B = Math.max(0, num(config.homeBudget));
+  const pace = gone >= 2 ? Math.round(home / gone * R.days) : null;
+  return { per, L: PER_LBL[per], R, left, gone, inP, home, B, pace, over: B > 0 && home > B, warn: B > 0 && home <= B && pace != null && pace > B };
+}
+function fundInfo() {
+  const last = lots.length ? lots[lots.length - 1] : null;
+  const since = last ? last.timestamp || 0 : 0;
+  const sold = sales.filter((s) => s.timestamp >= since);
+  const saved = sold.reduce((a, s) => a + (s.cost || 0), 0);
+  const target = Math.round((config.minOrder || 0) * (1 + (config.pasero || 0) / 100) * (config.usdt || 0) + Math.max(0, num(config.freightEst)));
+  const stockCost = stock.reduce((a, i) => a + i.qty * (i.cost || 0), 0);
+  const costRate = sales.filter((s) => s.timestamp >= Date.now() - 14 * DAY).reduce((a, s) => a + (s.cost || 0), 0) / 14;
+  return { last, since, units: sold.length, saved, target, stockCost, costRate };
+}
+function suggestBudget(type) {
+  const from = Date.now() - 28 * DAY, days = periodRange(type).days;
+  const profit = sales.filter((s) => s.timestamp >= from).reduce((a, s) => a + (s.price || 0) - (s.cost || 0), 0);
+  const e = expenses.filter((x) => x.timestamp >= from);
+  const perDay = (profit + sumKind(e, 'ingreso') - sumKind(e, 'negocio')) / 28;
+  const earn = Math.max(0, perDay * days);
+  return { earn, spend: sumKind(e, 'casa') / 28 * days, sug: Math.floor(earn * 0.8 / 1000) * 1000 };
+}
+function plataDot() { const P = periodState(); $('tab-plata-dot').classList.toggle('hidden', !P.over); }
+function catGrid(el, kind, sel) { el.innerHTML = CATS[kind].map(([k, e]) => `<button data-cat="${esc(k)}" class="${k === sel ? 'active' : ''}"><i>${e}</i>${esc(k)}</button>`).join(''); }
+function setToggle(id, attr, val) { document.querySelectorAll(`#${id} [data-${attr}]`).forEach((b) => b.classList.toggle('active', b.dataset[attr] === String(val))); }
+
+function renderPlata() {
+  const P = periodState(), { L, R, left, gone, inP, home, B, pace } = P;
+  const neg = sumKind(inP, 'negocio'), ing = sumKind(inP, 'ingreso');
+  const S = summarize(sales.filter((s) => s.timestamp >= R.from && s.timestamp < R.to));
+  const todayHome = sumKind(expenses.filter((x) => x.timestamp >= startOfDay()), 'casa');
+  $('pl-sub').textContent = `${L[0].charAt(0).toUpperCase() + L[0].slice(1)} · del ${shortDate(R.from)} al ${shortDate(R.to - DAY)}`;
+  $('pl-presu-btn').textContent = B > 0 ? `Límite ${money(B)}` : 'Poner límite';
+
+  // ---- tarjeta grande
+  const hero = $('pl-hero');
+  hero.classList.toggle('over', P.over); hero.classList.toggle('warn', P.warn);
+  const cell = (l, v) => `<div><span>${l}</span><b class="num">${v}</b></div>`;
+  if (B > 0) {
+    const rest = B - home;
+    $('pl-h-label').textContent = rest >= 0 ? `Te queda para gastar ${L[0]}` : `Te pasaste del límite ${L[0]}`;
+    $('pl-h-value').textContent = priv(money(Math.abs(rest)));
+    $('pl-h-bar').classList.remove('hidden');
+    $('pl-h-bar').firstElementChild.style.width = Math.max(0, Math.min(100, rest / B * 100)) + '%';
+    $('pl-h-row').innerHTML = cell('Gastaste', priv(money(home))) + cell('Por día', rest > 0 ? priv(money(rest / left)) : '$0') + cell('Quedan', plural(left, 'día'));
+    let note = '';
+    if (P.over) note = `Gastaste ${priv(money(home))} y el límite era ${priv(money(B))}. Lo que sigas gastando sale de la plata de los vapers.`;
+    else if (P.warn) note = `A este ritmo terminás gastando ${priv(money(pace))} ${L[0]}: te pasás ${priv(money(pace - B))}. Tratá de no pasar ${priv(money(rest / left))} por día.`;
+    $('pl-h-extra').innerHTML = note ? `<div class="hnote">${note}</div>` : '';
+  } else {
+    $('pl-h-label').textContent = `Gastaste en la casa ${L[0]}`;
+    $('pl-h-value').textContent = priv(money(home));
+    $('pl-h-bar').classList.add('hidden');
+    $('pl-h-row').innerHTML = cell('Hoy', priv(money(todayHome))) + cell('Promedio por día', priv(money(home / gone))) + cell('Quedan', plural(left, 'día'));
+    $('pl-h-extra').innerHTML = '<button class="hcta" data-open="presu">Poné un límite y te aviso si te pasás →</button>';
+  }
+
+  // ---- formulario
+  setToggle('pl-kind', 'k', plKind); setToggle('pl-pay', 'p', plPay); setToggle('pl-day', 'd', plDay);
+  if (!CATS[plKind].some((c) => c[0] === plCat)) plCat = CATS[plKind][0][0];
+  catGrid($('pl-cats'), plKind, plCat);
+  updateAddBtn();
+
+  // ---- lo de siempre (gastos de la casa que se repiten)
+  const recent = expenses.filter((x) => kindOf(x) === 'casa' && x.timestamp >= Date.now() - 45 * DAY);
+  const qg = groupBy(recent, (x) => x.cat + '\u0001' + x.amount + '\u0001' + lower(x.note));
+  plQuick = [...qg.values()].filter((r) => r.length >= 2)
+    .map((r) => { const z = r.slice().sort((a, b) => b.timestamp - a.timestamp)[0]; return { cat: z.cat, amount: z.amount, note: z.note || '', pay: z.pay || 'efectivo', n: r.length, last: z.timestamp }; })
+    .sort((a, b) => b.n - a.n || b.last - a.last).slice(0, 8);
+  $('pl-quick-box').classList.toggle('hidden', !plQuick.length);
+  $('pl-quick').innerHTML = plQuick.map((q, i) => `<button data-q="${i}">${catEmoji('casa', q.cat)} ${esc(q.note || q.cat)}<small class="num">${priv(money(q.amount))}</small></button>`).join('');
+
+  // ---- en qué se fue
+  const hm = inP.filter((x) => kindOf(x) === 'casa');
+  const byCat = [...groupBy(hm, (x) => x.cat).entries()].map(([c, r]) => ({ c, n: r.length, v: r.reduce((a, x) => a + x.amount, 0) })).sort((a, b) => b.v - a.v);
+  const max = Math.max(1, ...byCat.map((x) => x.v));
+  $('pl-cat-title').textContent = 'En qué se fue ' + L[0];
+  $('pl-cat-total').textContent = home ? priv(money(home)) : '';
+  $('pl-catlist').innerHTML = byCat.length ? byCat.map((x) => `<div class="catbar"><div class="fill" style="width:${x.v / max * 100}%"></div><div class="cc"><div><b>${catEmoji('casa', x.c)} ${esc(x.c)}</b><span>${plural(x.n, 'vez', 'veces')} · ~${priv(money(x.v / gone))} por día · ${Math.round(x.v / Math.max(1, home) * 100)}%</span></div><span class="rv num">${priv(money(x.v))}</span></div></div>`).join('')
+    : `<div class="empty">Todavía no anotaste gastos de la casa ${L[0]}.<br>Anotá cada cosa apenas la pagás: son 5 segundos.</div>`;
+
+  // ---- la cuenta del período
+  const net = S.profit + ing - neg - home;
+  $('pl-acc-title').textContent = 'La cuenta de ' + L[2];
+  const kv = (l, v, c) => `<div class="kv"><span>${l}</span><b class="num"${c ? ` style="color:${c}"` : ''}>${v}</b></div>`;
+  let acc = kv(`Ganancia de los vapers <small>(${plural(S.units, 'vendido', 'vendidos')})</small>`, '+' + priv(money(S.profit)), 'var(--green)');
+  if (ing) acc += kv('Otros ingresos', '+' + priv(money(ing)), 'var(--green)');
+  acc += kv('Gastos del negocio', neg ? '-' + priv(money(neg)) : '$0');
+  acc += kv('Gastos de la casa', home ? '-' + priv(money(home)) : '$0');
+  acc += `<div class="kv total"><span>${net >= 0 ? 'Te quedó' : 'Gastaste más de lo que entró'}</span><b class="num" style="color:${net >= 0 ? 'var(--green)' : 'var(--red)'}">${net < 0 ? '-' : ''}${priv(money(Math.abs(net)))}</b></div>`;
+  if (net < 0) acc += `<div class="explain">Gastaste ${priv(money(-net))} más de lo que ganaste ${L[0]}. Esa plata sale de la que tenías que guardar para reponer: por eso después no te alcanza para el pedido.</div>`;
+  else if (net > 0) acc += `<div class="explain">Si guardás estos ${priv(money(net))}, la próxima tanda la pagás sin quedar justo.</div>`;
+  $('pl-account').innerHTML = acc;
+
+  // ---- plata para reponer
+  const F = fundInfo(), pct = F.target ? Math.min(100, Math.round(F.saved / F.target * 100)) : 0;
+  const missing = Math.max(0, F.target - F.saved);
+  let fh = `<div class="row-between"><span class="hint" style="font-weight:700">Guardá aparte</span><span class="tag ${F.saved >= F.target ? 'green' : 'blue'}">${pct}% del próximo pedido</span></div>
+    <div class="big-n num">${priv(money(F.saved))}</div>
+    <div class="progress ${F.saved >= F.target ? 'done' : ''}"><div style="width:${pct}%"></div></div>
+    <p class="hint">Es lo que costaron los ${plural(F.units, 'vaper vendido', 'vapers vendidos')} desde la última tanda${F.last ? ` (${shortDate(F.since)})` : ''}. <b>No es ganancia:</b> es la plata de la próxima tanda.</p>`;
+  fh += kv(`Próximo pedido <small>(US$ ${config.minOrder || 0} + pasero + flete)</small>`, priv(money(F.target)));
+  fh += kv('Te falta juntar', missing ? priv(money(missing)) : '✅ Ya está');
+  if (F.saved >= F.target) fh += '<div class="box-note ok">Ya tenés la plata para el pedido mínimo. No la gastes: pedí cuando te convenga.</div>';
+  else if (F.saved + F.stockCost < F.target) fh += `<div class="box-note">Aunque vendas todo el stock (${priv(money(F.stockCost))} al costo), no llegás al pedido mínimo: te faltan ${priv(money(F.target - F.saved - F.stockCost))} que tienen que salir de la ganancia. Guardalos de a poco.</div>`;
+  else if (F.costRate > 0) fh += `<p class="hint" style="margin-top:8px">A como venís vendiendo, lo juntás en ~${plural(Math.ceil(missing / F.costRate), 'día')}.</p>`;
+  $('pl-fund').innerHTML = fh;
+
+  // ---- contar la plata
+  const cc = config.cashCount;
+  const ae = document.activeElement;
+  if (cc && ae !== $('pl-cash') && ae !== $('pl-bank')) { $('pl-cash').value = cc.cash || ''; $('pl-bank').value = cc.bank || ''; }
+  $('pl-count-res').innerHTML = cc ? countHtml(cc, F, P) : '';
+
+  // ---- movimientos
+  const list = (plShowAll ? expenses.slice() : inP.slice()).sort((a, b) => b.timestamp - a.timestamp).slice(0, plShowAll ? 300 : 200);
+  $('pl-all').textContent = plShowAll ? 'Ver solo ' + L[0] : 'Ver anteriores';
+  const byDay = groupBy(list, (x) => startOfDay(x.timestamp));
+  $('pl-moves').innerHTML = list.length ? [...byDay.entries()].map(([d, r]) => {
+    const out = r.reduce((a, x) => a + (kindOf(x) === 'ingreso' ? 0 : x.amount), 0);
+    const lbl = ago(d) === 'hoy' ? 'Hoy' : ago(d) === 'ayer' ? 'Ayer' : new Date(d).toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'numeric' });
+    return `<div class="dayhead"><span>${esc(lbl)}</span><span class="num">${out ? '-' + priv(money(out)) : ''}</span></div>` + r.map((x) => {
+      const k = kindOf(x), inc = k === 'ingreso';
+      const hh = new Date(x.timestamp).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+      const meta = [k !== 'casa' ? KIND_LBL[k] : '', x.pay === 'transferencia' ? '🏦 Transf.' : x.pay === 'efectivo' ? '💵 Efectivo' : '', hh, x.who || ''].filter(Boolean).join(' · ');
+      return `<button class="mv" data-mv="${esc(x.id)}"><span class="e">${catEmoji(k, x.cat)}</span><span class="lt"><b>${esc(x.cat)}${x.note ? ' · ' + esc(x.note) : ''}</b><span>${esc(meta)}</span></span><span class="v num ${inc ? 'inc' : ''}">${inc ? '+' : '-'}${priv(money(x.amount))}</span></button>`;
+    }).join('');
+  }).join('') : `<div class="empty">Sin movimientos ${plShowAll ? 'anotados' : L[0]}.</div>`;
+}
+function countHtml(cc, F, P) {
+  const T = (cc.cash || 0) + (cc.bank || 0), mine = T - F.saved;
+  const kv = (l, v, c) => `<div class="kv"><span>${l}</span><b class="num"${c ? ` style="color:${c}"` : ''}>${v}</b></div>`;
+  let h = '<div style="margin-top:12px">' + kv('Tenés en total', priv(money(T))) + kv('Para reponer (no se toca)', F.saved ? '-' + priv(money(F.saved)) : '$0');
+  h += `<div class="kv total"><span>${mine >= 0 ? 'Tuyo de verdad' : 'Te falta para reponer'}</span><b class="num" style="color:${mine >= 0 ? 'var(--green)' : 'var(--red)'}">${priv(money(Math.abs(mine)))}</b></div>`;
+  if (mine < 0) h += `<div class="box-note">Ya se gastó parte de la plata de los vapers. Frená los gastos de la casa hasta recuperar ${priv(money(-mine))}.</div>`;
+  else if (P.B > 0 && mine < P.B - P.home) h += `<div class="box-note">Tu límite dice que podés gastar ${priv(money(P.B - P.home))} más ${P.L[0]}, pero de verdad tenés ${priv(money(mine))} tuyos. No pases de eso.</div>`;
+  h += `<p class="hint" style="margin-top:6px">Contado ${ago(cc.ts)}${ago(cc.ts) === 'hoy' ? ' (' + new Date(cc.ts).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' }) + ')' : ''}. Contá de nuevo cada tanto para ver si cierra.</p></div>`;
+  return h;
+}
+function updateAddBtn() {
+  const a = int($('pl-amount').value);
+  const what = plKind === 'ingreso' ? 'ingreso' : 'gasto';
+  $('pl-add').textContent = a > 0 ? `Anotar ${what} de ${money(a)}` : `Anotar ${what}`;
+  $('pl-add').classList.toggle('green', plKind === 'ingreso');
+  $('pl-note').placeholder = plKind === 'ingreso' ? 'Detalle (opcional): ej. viajes del finde' : plKind === 'negocio' ? 'Detalle (opcional): ej. Meta Ads 5 días' : 'Detalle (opcional): ej. 2 atados';
+}
+function afterMoneyChange() { saveExpenses(); renderPlata(); renderInicio(); plataDot(); if (isOpen('gastos')) renderGastos(); }
+function removeMove(id) { expenses = expenses.filter((x) => x.id !== id); afterMoneyChange(); }
+function pushMove(m) {
+  expenses.push(m); afterMoneyChange();
+  const P = periodState();
+  let msg = `${catEmoji(m.kind, m.cat)} ${m.kind === 'ingreso' ? 'Ingreso' : 'Gasto'} anotado · ${money(m.amount)}`;
+  if (m.kind === 'casa' && P.B > 0) msg += P.over ? ' · te pasaste del límite' : ` · te quedan ${money(P.B - P.home)}`;
+  toast(msg, P.over && m.kind === 'casa' ? 'warn' : null, { label: 'Deshacer', fn: () => { removeMove(m.id); toast('Listo, lo saqué'); } });
+  if (navigator.vibrate) navigator.vibrate(10);
+}
+$('pl-kind').onclick = (e) => { const b = e.target.closest('[data-k]'); if (!b) return; plKind = b.dataset.k; plCat = CATS[plKind][0][0]; renderPlata(); };
+$('pl-cats').onclick = (e) => { const b = e.target.closest('[data-cat]'); if (!b) return; plCat = b.dataset.cat; setToggle('pl-cats', 'cat', plCat); };
+$('pl-pay').onclick = (e) => { const b = e.target.closest('[data-p]'); if (!b) return; plPay = b.dataset.p; setToggle('pl-pay', 'p', plPay); };
+$('pl-day').onclick = (e) => { const b = e.target.closest('[data-d]'); if (!b) return; plDay = int(b.dataset.d); setToggle('pl-day', 'd', plDay); };
+$('pl-amount').addEventListener('input', updateAddBtn);
+$('pl-amount').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('pl-add').click(); });
+$('pl-add').onclick = () => {
+  const amount = int($('pl-amount').value);
+  if (amount <= 0) { $('pl-amount').focus(); return toast('Poné el monto', 'warn'); }
+  const ts = plDay ? startOfDay() - DAY + 12 * 3600000 : Date.now();
+  const m = { id: uid(), timestamp: ts, kind: plKind, cat: plCat, note: $('pl-note').value.trim(), amount, pay: plPay, who: sellerName() };
+  $('pl-amount').value = ''; $('pl-note').value = ''; plDay = 0; $('pl-amount').blur();
+  pushMove(m);
+};
+$('pl-quick').onclick = (e) => {
+  const b = e.target.closest('[data-q]'); if (!b) return;
+  const q = plQuick[int(b.dataset.q)]; if (!q) return;
+  pushMove({ id: uid(), timestamp: Date.now(), kind: 'casa', cat: q.cat, note: q.note, amount: q.amount, pay: q.pay, who: sellerName() });
+};
+$('pl-all').onclick = () => { plShowAll = !plShowAll; renderPlata(); };
+$('pl-count').onclick = () => {
+  const cash = int($('pl-cash').value), bank = int($('pl-bank').value);
+  if (cash <= 0 && bank <= 0) return toast('Poné cuánto tenés en efectivo y/o en Lemon', 'warn');
+  config.cashCount = { ts: Date.now(), cash, bank }; saveConfig();
+  ['pl-cash', 'pl-bank'].forEach((id) => $(id).blur());
+  renderPlata();
+};
+
+// corregir un movimiento
+const toDateInput = (ts) => { const d = new Date(ts); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+function openMove(id) {
+  const x = expenses.find((e) => e.id === id); if (!x) return;
+  $('mv-id').value = x.id; mvKind = kindOf(x); mvCat = x.cat; mvPay = x.pay || 'efectivo';
+  $('mv-amount').value = x.amount; $('mv-note').value = x.note || ''; $('mv-date').value = toDateInput(x.timestamp);
+  renderMoveSheet(); openSheet('mov');
+}
+function renderMoveSheet() {
+  setToggle('mv-kind', 'k', mvKind); setToggle('mv-pay', 'p', mvPay);
+  const cats = CATS[mvKind].slice();
+  if (mvCat && !cats.some((c) => c[0] === mvCat)) cats.push([mvCat, catEmoji(mvKind, mvCat)]);
+  $('mv-cats').innerHTML = cats.map(([k, e]) => `<button data-cat="${esc(k)}" class="${k === mvCat ? 'active' : ''}"><i>${e}</i>${esc(k)}</button>`).join('');
+}
+$('pl-moves').onclick = (e) => { const b = e.target.closest('[data-mv]'); if (b) openMove(b.dataset.mv); };
+$('mv-kind').onclick = (e) => { const b = e.target.closest('[data-k]'); if (!b) return; mvKind = b.dataset.k; if (!CATS[mvKind].some((c) => c[0] === mvCat)) mvCat = CATS[mvKind][0][0]; renderMoveSheet(); };
+$('mv-cats').onclick = (e) => { const b = e.target.closest('[data-cat]'); if (!b) return; mvCat = b.dataset.cat; setToggle('mv-cats', 'cat', mvCat); };
+$('mv-pay').onclick = (e) => { const b = e.target.closest('[data-p]'); if (!b) return; mvPay = b.dataset.p; setToggle('mv-pay', 'p', mvPay); };
+$('mv-save').onclick = () => {
+  const x = expenses.find((e) => e.id === $('mv-id').value); if (!x) return closeSheet('mov');
+  const amount = int($('mv-amount').value);
+  if (amount <= 0) return toast('Poné el monto', 'warn');
+  const dv = $('mv-date').value;
+  if (dv && dv !== toDateInput(x.timestamp)) { const [y, m, d] = dv.split('-').map(Number); x.timestamp = new Date(y, m - 1, d, 12).getTime(); }
+  Object.assign(x, { kind: mvKind, cat: mvCat, amount, note: $('mv-note').value.trim(), pay: mvPay });
+  closeSheet('mov'); afterMoneyChange(); toast('✅ Corregido');
+};
+$('mv-del').onclick = () => {
+  const x = expenses.find((e) => e.id === $('mv-id').value); if (!x) return closeSheet('mov');
+  const copy = Object.assign({}, x);
+  closeSheet('mov'); removeMove(x.id);
+  toast('🗑️ Borrado', null, { label: 'Deshacer', fn: () => { expenses.push(copy); afterMoneyChange(); } });
+};
+
+// límite de gastos
+const PER_WHY = {
+  semana: '👍 <b>Recomendado</b> para lo de todos los días (puchos, pan, comida, nafta). En 7 días ves enseguida si te estás pasando y lo corregís a tiempo.',
+  quincena: 'Sirve si la plata te entra cada 15 días. Para lo diario cuesta más darse cuenta a tiempo que con la semana.',
+  mes: 'Sirve para gastos grandes y fijos (alquiler, servicios). Para lo diario es mucho tiempo: cuando te das cuenta, ya te pasaste.'
+};
+function openPresu() {
+  prPeriod = PER_LBL[config.budgetPeriod] ? config.budgetPeriod : 'semana';
+  $('pr-amount').value = config.homeBudget || '';
+  $('pr-freight').value = config.freightEst == null ? '' : config.freightEst;
+  $('pr-min').textContent = config.minOrder || 0;
+  renderPresu(); openSheet('presu');
+}
+function renderPresu() {
+  setToggle('pr-period', 'p', prPeriod);
+  const L = PER_LBL[prPeriod];
+  $('pr-why').innerHTML = PER_WHY[prPeriod];
+  $('pr-lbl').textContent = `¿Cuánto podés gastar en la casa ${L[1]}?`;
+  const s = suggestBudget(prPeriod);
+  let h = s.sug > 0
+    ? `<div class="box-note ok">Con lo que ganaste las últimas 4 semanas (~${priv(money(s.earn))} ${L[1]}, ya restados los gastos del negocio), podés gastar hasta <b>${priv(money(s.sug))}</b> ${L[1]} y te queda un 20% para ahorrar. <button class="link" id="pr-use" style="display:block;margin-top:6px">Usar ${priv(money(s.sug))}</button></div>`
+    : '<div class="box-note">En las últimas 4 semanas casi no hubo ganancia. Poné un límite bajo hasta que vuelva a entrar plata.</div>';
+  if (s.spend > 0) h += `<p class="hint" style="margin-top:8px">Hasta ahora venís anotando ~${priv(money(s.spend))} ${L[1]} en gastos de la casa.</p>`;
+  $('pr-suggest').innerHTML = h;
+}
+$('pr-period').onclick = (e) => {
+  const b = e.target.closest('[data-p]'); if (!b || b.dataset.p === prPeriod) return;
+  const old = periodRange(prPeriod).days, nw = periodRange(b.dataset.p).days, v = int($('pr-amount').value);
+  if (v > 0) $('pr-amount').value = Math.round(v / old * nw / 1000) * 1000;
+  prPeriod = b.dataset.p; renderPresu();
+};
+$('pr-suggest').onclick = (e) => { if (e.target.id === 'pr-use') $('pr-amount').value = suggestBudget(prPeriod).sug; };
+$('pr-save').onclick = () => {
+  config.budgetPeriod = prPeriod;
+  config.homeBudget = Math.max(0, int($('pr-amount').value));
+  const fr = $('pr-freight').value.trim();
+  config.freightEst = fr === '' ? 27000 : Math.max(0, int(fr));
+  saveConfig(); closeSheet('presu'); renderPlata(); plataDot();
+  toast(config.homeBudget ? `✅ Límite: ${money(config.homeBudget)} ${PER_LBL[prPeriod][1]}` : '✅ Guardado sin límite');
+};
+
 /* ---------- navegación ---------- */
 function goTab(t) {
   tab = t;
@@ -1973,17 +2426,19 @@ function renderTab() {
   else if (tab === 'resumen') renderInicio();
   else if (tab === 'ventas') renderVentas();
   else if (tab === 'pedidos') { renderReservas(); renderPvHome(); }
+  else if (tab === 'plata') renderPlata();
 }
 function renderAll() {
   renderTab(); renderReservas(); renderCartBar(); renderInicio();
   if (tab !== 'vender') renderVender();
+  plataDot();
 }
 $('tabbar').onclick = (e) => { const b = e.target.closest('[data-tab]'); if (b) goTab(b.dataset.tab); };
 document.addEventListener('click', (e) => {
   const eyeB = e.target.closest('[data-action="eye"]');
   if (eyeB) { eye = !eye; store(K.eye, eye); renderAll(); return; }
   const go = e.target.closest('[data-go]');
-  if (go) { if (isOpen('ajustes')) closeSheet('ajustes'); goTab(go.dataset.go); return; }
+  if (go) { document.querySelectorAll('.sheet:not(.hidden)').forEach((s) => closeSheet(s.id.replace('sheet-', ''))); goTab(go.dataset.go); return; }
   const op = e.target.closest('[data-open]');
   if (!op) return;
   const what = op.dataset.open;
@@ -1991,6 +2446,7 @@ document.addEventListener('click', (e) => {
   else if (what === 'lots') { renderLots(); openSheet('lots'); }
   else if (what === 'ajustes') openAjustes();
   else if (what === 'gastos') { renderGastos(); openSheet('gastos'); }
+  else if (what === 'presu') openPresu();
   else if (what === 'preventa') { openPreventa(); }
   else if (what === 'modelos') { renderModelos(); openSheet('modelos'); }
   else if (what === 'textos' || what === 'textos-pedido') { txType = what === 'textos-pedido' ? 'pedido' : (txType || 'estado'); renderTextos(); openSheet('textos'); }
@@ -2147,13 +2603,16 @@ $('pv-list').onclick = (e) => {
 $('btn-cierre').onclick = () => {
   const today = sales.filter((s) => s.timestamp >= startOfDay());
   const S = summarize(today);
-  const exp = expenses.filter((x) => x.timestamp >= startOfDay()).reduce((a, x) => a + x.amount, 0);
+  const tExp = expenses.filter((x) => x.timestamp >= startOfDay());
+  const exp = sumKind(tExp, 'negocio'), home = sumKind(tExp, 'casa');
   const d = new Date().toLocaleDateString('es-AR', { weekday: 'long', day: '2-digit', month: '2-digit' });
   let t = `🧾 *Cierre Santa Vape · ${d}*\n\nVentas: ${S.tickets} (${plural(S.units, 'unidad', 'unidades')})\n💵 Efectivo: ${money(S.pay.efectivo)}\n🏦 Transferencia: ${money(S.pay.transferencia)}\n`;
   if (S.pay.preventa) t += `⏳ Preventas entregadas: ${money(S.pay.preventa)}\n`;
   if (S.pay.otro) t += `Sin dato: ${money(S.pay.otro)}\n`;
   t += `\n*Total: ${money(S.money)}*\nGanancia: ${money(S.profit)}`;
-  if (exp) t += `\nGastos de hoy: -${money(exp)}\nLimpio: ${money(S.profit - exp)}`;
+  if (exp) t += `\nGastos del negocio hoy: -${money(exp)}`;
+  if (home) t += `\nGastos de la casa hoy: -${money(home)}`;
+  if (exp || home) t += `\nTe quedó: ${money(S.profit - exp - home)}`;
   const sellers = groupBy(today.filter((s) => s.seller), (s) => s.seller);
   if (sellers.size > 1) { t += '\n\nPor vendedor:'; sellers.forEach((r, n) => { t += `\n• ${n}: ${money(r.reduce((a, s) => a + s.price, 0))}`; }); }
   copyText(t, '✅ Cierre del día copiado');
@@ -2185,8 +2644,8 @@ const COLL = {
     rows: () => Object.keys(customers).map((k) => ({ key: k, name: customers[k].name || k, phone: customers[k].phone || null, note: customers[k].note || null, zone: customers[k].zone || null })),
     set: (rs) => { customers = {}; rs.forEach((r) => { customers[r.key] = { name: r.name || r.key, phone: r.phone || '', note: r.note || '', zone: r.zone || '' }; }); store(K.customers, customers); } },
   expenses: { t: 'expenses', k: 'id',
-    rows: () => expenses.map((x) => ({ id: String(x.id), ts: nz(x.timestamp), cat: x.cat, note: x.note || null, amount: nz(x.amount) })),
-    set: (rs) => { expenses = rs.map((r) => ({ id: String(r.id), timestamp: nz(r.ts), cat: r.cat, note: r.note || '', amount: nz(r.amount) })); store(K.expenses, expenses); } },
+    rows: () => expenses.map((x) => ({ id: String(x.id), ts: nz(x.timestamp), cat: x.cat, note: x.note || null, amount: nz(x.amount), kind: kindOf(x), pay: x.pay || null, who: x.who || null })),
+    set: (rs) => { expenses = rs.map((r) => ({ id: String(r.id), timestamp: nz(r.ts), cat: r.cat, note: r.note || '', amount: nz(r.amount), kind: r.kind || 'negocio', pay: r.pay || '', who: r.who || '' })); store(K.expenses, expenses); } },
   presales: { t: 'presales', k: 'id',
     rows: () => presales.map((x) => ({ id: String(x.id), ts: nz(x.timestamp), name: x.name, phone: x.phone || null, zone: x.zone || null, lines: x.lines, total: nz(x.total), deposit: nz(x.deposit), status: x.status || 'senada' })),
     set: (rs) => { presales = rs.map((r) => ({ id: String(r.id), timestamp: nz(r.ts), name: r.name || '', phone: r.phone || '', zone: r.zone || '', lines: r.lines || [], total: nz(r.total), deposit: nz(r.deposit), status: r.status || 'senada' })); store(K.presales, presales); } },
@@ -2215,7 +2674,7 @@ function setSync() {
   else if (cloudReady) { cls = 'ok'; txt = 'En la nube'; }
   pill.className = 'sync ' + cls;
   pill.querySelector('span').textContent = txt;
-  $('mas-foot').textContent = cloudReady ? `Santa Vape · Panel v7 · ${userEmail}${syncErr ? ' · sin conexión, se guarda al volver' : ' · todo guardado en la nube'}` : 'Santa Vape · Panel v7 · datos en este celular';
+  $('mas-foot').textContent = cloudReady ? `Santa Vape · Panel v8 · ${userEmail}${syncErr ? ' · sin conexión, se guarda al volver' : ' · todo guardado en la nube'}` : 'Santa Vape · Panel v8 · datos en este celular';
 }
 function dirty(n) {
   if (!sb) return;
