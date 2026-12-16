@@ -842,9 +842,11 @@ details.more .more-in{padding:0 14px 14px}
   <div class="sheet-head"><h3>Preventa</h3><button class="close" data-close>✕</button></div>
   <div class="card" id="pv-goal"></div>
   <div class="f-row">
-    <div><label class="f">Descuento preventa (%)</label><input type="number" inputmode="numeric" id="cfg-presaleDiscount" class="in num"></div>
+    <div><label class="f">Descuento c/u ($)</label><input type="number" inputmode="numeric" id="cfg-presaleOff" class="in num"></div>
+    <div><label class="f">Promo x2 ($)</label><input type="number" inputmode="numeric" id="cfg-presalePair" class="in num"></div>
     <div><label class="f">Seña (%)</label><input type="number" inputmode="numeric" id="cfg-presaleDeposit" class="in num"></div>
   </div>
+  <p class="hint">Igual que la página: precio de lista − descuento por unidad − promo cada 2 (mezclando modelos).</p>
   <div class="section-title">Nueva preventa</div>
   <div class="card" style="background:var(--card)">
     <div class="f-row">
@@ -855,7 +857,7 @@ details.more .more-in{padding:0 14px 14px}
     <label class="f">Producto</label>
     <div class="f-row">
       <div><input type="text" id="pv-model" class="in" list="lot-models" placeholder="Modelo" autocomplete="off"></div>
-      <div><input type="text" id="pv-flavor" class="in" placeholder="Sabor" autocomplete="off"></div>
+      <div><input type="text" id="pv-flavor" class="in" list="pv-flavors" placeholder="Sabor" autocomplete="off"><datalist id="pv-flavors"></datalist></div>
     </div>
     <div class="f-row" style="margin-top:10px">
       <div><label class="f" style="margin-top:0">Cant.</label><input type="number" inputmode="numeric" id="pv-qty" class="in num" value="1" min="1"></div>
@@ -968,7 +970,7 @@ const K = {
   cart: 'vapeCart', config: 'vapeConfig', eye: 'vapeEye', collapsed: 'vapeCollapsed',
   customers: 'vapeCustomers', expenses: 'vapeExpenses', presales: 'vapePresales'
 };
-const DEFAULT_CONFIG = { usdt: 1635, pasero: 15, margin: 100, promoPair: 1600, lowStock: 2, targetStock: 10, minOrder: 300, leadDays: 7, reactDays: 20, presaleDiscount: 10, presaleDeposit: 50, lastBackup: 0, budgetPeriod: 'semana', homeBudget: 0, freightEst: 27000, cashCount: null };
+const DEFAULT_CONFIG = { usdt: 1635, pasero: 15, margin: 100, promoPair: 1600, lowStock: 2, targetStock: 10, minOrder: 300, leadDays: 7, reactDays: 20, presaleDiscount: 10, presaleDeposit: 50, presaleOff: 2000, presalePair: 1990, lastBackup: 0, budgetPeriod: 'semana', homeBudget: 0, freightEst: 27000, cashCount: null };
 const ZONES = ['San Clemente', 'Las Toninas', 'Santa Teresita', 'Mar del Tuyú', 'Costa del Este', 'Aguas Verdes', 'La Lucila', 'San Bernardo', 'Mar de Ajó', 'Nueva Atlantis'];
 
 if (window.SV_DEMO && !localStorage.getItem(PFX + K.stock)) seedDemo();
@@ -1977,7 +1979,7 @@ $('tx-copy').onclick = () => { const { text } = buildText(txType); if (text) cop
 $('tx-wa').onclick = () => { const { text } = buildText(txType); if (text) window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank'); };
 
 /* ---------- ajustes y backup ---------- */
-const CFG = ['promoPair', 'margin', 'usdt', 'pasero', 'lowStock', 'targetStock', 'minOrder', 'leadDays', 'reactDays', 'presaleDiscount', 'presaleDeposit'];
+const CFG = ['promoPair', 'margin', 'usdt', 'pasero', 'lowStock', 'targetStock', 'minOrder', 'leadDays', 'reactDays', 'presaleOff', 'presalePair', 'presaleDeposit'];
 function openAjustes() {
   CFG.forEach((k) => { $('cfg-' + k).value = config[k] == null ? '' : config[k]; });
   const d = config.lastBackup ? Math.floor((Date.now() - config.lastBackup) / DAY) : null;
@@ -2485,14 +2487,19 @@ function renderPvHome() {
     : `<button class="alert" data-open="preventa"><span class="ai" style="background:var(--orange-soft)">⏳</span><span><b>Preventa</b><span>Tomá pedidos con seña y llegá al mínimo del proveedor</span></span><span class="chev">›</span></button>`;
   $('mas-pv').textContent = n ? `${plural(n, 'pedido activo', 'pedidos activos')}` : 'Señas, descuento y el mínimo de US$ del proveedor';
 }
+// Mismo cálculo que santavape.store: lista − descuento por unidad − promo cada 2 (se mezclan modelos)
 function pvCalc(lines) {
   const list = lines.reduce((s, l) => s + l.qty * l.price, 0);
-  const total = Math.round(list * (1 - (config.presaleDiscount || 0) / 100) / 100) * 100;
+  const units = lines.reduce((s, l) => s + l.qty, 0);
+  const off = units * (config.presaleOff || 0);
+  const pairs = Math.floor(units / 2);
+  const promo = pairs * (config.presalePair || 0);
+  const total = Math.max(0, list - off - promo);
   const dep = Math.round(total * (config.presaleDeposit || 0) / 100 / 100) * 100;
-  return { list, total, dep };
+  return { list, units, off, pairs, promo, total, dep };
 }
 function openPreventa() {
-  $('cfg-presaleDiscount').value = config.presaleDiscount; $('cfg-presaleDeposit').value = config.presaleDeposit;
+  ['presaleOff', 'presalePair', 'presaleDeposit'].forEach((k) => { $('cfg-' + k).value = config[k] == null ? '' : config[k]; });
   $('pv-zone').innerHTML = zoneOptions('');
   $('cust-list').innerHTML = customerList().map((c) => `<option value="${esc(c.name)}"></option>`).join('');
   $('lot-models').innerHTML = models().map((m) => `<option value="${esc(m)}"></option>`).join('');
@@ -2505,9 +2512,11 @@ function renderPreventa() {
   const c = pvCalc(pvDraft);
   $('pv-totals').innerHTML = pvDraft.length ? `<div style="margin-top:8px">
     <div class="kv"><span>Precio lista</span><b class="num">${money(c.list)}</b></div>
-    <div class="kv" style="color:var(--green)"><span style="color:var(--green)">Descuento preventa ${config.presaleDiscount}%</span><b class="num">-${money(c.list - c.total)}</b></div>
-    <div class="kv total"><span>Total</span><b class="num">${money(c.total)}</b></div>
-    <div class="kv"><span>Seña sugerida (${config.presaleDeposit}%)</span><b class="num">${money(c.dep)}</b></div></div>` : '';
+    <div class="kv" style="color:var(--green)"><span style="color:var(--green)">Preventa −${money(config.presaleOff || 0)} c/u</span><b class="num">-${money(c.off)}</b></div>
+    ${c.promo ? `<div class="kv" style="color:var(--green)"><span style="color:var(--green)">Promo x2 (${plural(c.pairs, 'par', 'pares')})</span><b class="num">-${money(c.promo)}</b></div>` : ''}
+    <div class="kv total"><span>Total preventa</span><b class="num">${money(c.total)}</b></div>
+    <div class="kv"><span>Seña (${config.presaleDeposit}%)</span><b class="num">${money(c.dep)}</b></div>
+    <div class="kv"><span>Al recibir</span><b class="num">${money(c.total - c.dep)}</b></div></div>` : '';
   $('pv-deposit').placeholder = pvDraft.length ? String(c.dep) : '0';
   document.querySelectorAll('#pv-chips .chip').forEach((b) => b.classList.toggle('active', b.dataset.s === pvStatus));
   const list = presales.filter((p) => (pvStatus === 'entregada' ? p.status === 'entregada' : p.status !== 'entregada')).sort((a, b) => b.timestamp - a.timestamp);
@@ -2534,6 +2543,8 @@ $('pv-name').oninput = () => {
 $('pv-model').oninput = () => {
   const m = $('pv-model').value.trim().toUpperCase();
   if (modelPrice(m) && !$('pv-price').value) $('pv-price').value = modelPrice(m);
+  // Sabores escritos igual que en el stock (así la página descuenta bien los cupos y después se entrega sin errores)
+  $('pv-flavors').innerHTML = modelItems(m).map((i) => `<option value="${esc(i.flavor)}"></option>`).join('');
 };
 $('pv-addline').onclick = () => {
   const model = $('pv-model').value.trim().toUpperCase(), flavor = $('pv-flavor').value.trim();
@@ -2562,7 +2573,7 @@ $('pv-save').onclick = () => {
 function presaleText(p) {
   let t = `Hola ${p.name.split(' ')[0]}! 👋 Te confirmo tu preventa en Santa Vape:\n\n`;
   p.lines.forEach((l) => { t += `• ${l.model} – ${l.flavor} x${l.qty}\n`; });
-  t += `\nTotal con ${config.presaleDiscount}% off: *${money(p.total)}*\nSeña: ${money(p.deposit)} ✅\nResta pagar al recibir: *${money(Math.max(0, p.total - p.deposit))}*\n\nApenas llega te aviso y te lo llevo 🚀`;
+  t += `\nTotal preventa: *${money(p.total)}*\nSeña: ${money(p.deposit)} ✅\nAl recibir: *${money(Math.max(0, p.total - p.deposit))}*\n\nApenas llega te aviso y te lo llevo 🚀`;
   return t;
 }
 $('pv-list').onclick = (e) => {
