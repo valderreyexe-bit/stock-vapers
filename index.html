@@ -2542,16 +2542,22 @@ $('pv-name').oninput = () => {
 };
 $('pv-model').oninput = () => {
   const m = $('pv-model').value.trim().toUpperCase();
-  if (modelPrice(m) && !$('pv-price').value) $('pv-price').value = modelPrice(m);
+  // Siempre el precio de lista del modelo (antes quedaba el del producto anterior y podía cobrar mal)
+  if (modelPrice(m)) $('pv-price').value = modelPrice(m);
   // Sabores escritos igual que en el stock (así la página descuenta bien los cupos y después se entrega sin errores)
   $('pv-flavors').innerHTML = modelItems(m).map((i) => `<option value="${esc(i.flavor)}"></option>`).join('');
 };
 $('pv-addline').onclick = () => {
   const model = $('pv-model').value.trim().toUpperCase(), flavor = $('pv-flavor').value.trim();
-  const qty = Math.max(1, int($('pv-qty').value)), price = int($('pv-price').value), usd = num($('pv-usd').value);
+  // Modelo conocido: se usa su precio de lista del stock, así nunca queda un precio viejo en el campo
+  const qty = Math.max(1, int($('pv-qty').value)), price = modelPrice(model) || int($('pv-price').value), usd = num($('pv-usd').value);
   if (!model || !flavor) return toast('Poné modelo y sabor', 'warn');
   if (price <= 0) return toast('Poné el precio de lista', 'warn');
-  pvDraft.push({ model, flavor, qty, price, usd });
+  // El sabor tiene que estar escrito igual que en el stock: si no, la página no baja el cupo y al entregar no lo encuentra
+  const delModelo = modelItems(model);
+  const igual = delModelo.find((i) => lower(i.flavor) === lower(flavor));
+  if (delModelo.length && !igual) return toast('Ese sabor no está en el stock de ese modelo: elegilo de la lista', 'warn');
+  pvDraft.push({ model, flavor: igual ? igual.flavor : flavor, qty, price, usd });
   $('pv-flavor').value = ''; $('pv-qty').value = '1';
   renderPreventa();
 };
