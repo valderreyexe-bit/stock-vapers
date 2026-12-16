@@ -1,5 +1,5 @@
 // Subí este número cada vez que cambies archivos, así el celular baja la versión nueva.
-const CACHE_NAME = 'santa-vape-panel-v12';
+const CACHE_NAME = 'santa-vape-panel-v13';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 // Librería de la nube y fotos de la web: se guardan para que abra rápido y sin señal.
 const CDN_HOSTS = ['cdn.jsdelivr.net', 'www.santavape.store', 'santavape.store'];
